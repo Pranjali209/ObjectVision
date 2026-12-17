@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ObjectVision | AI Object Detection</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+
+        <div class="brand">
+            <span class="brand-icon">◎</span>
+            <h2>ObjectVision<span>™</span></h2>
+        </div>
+
+        <p class="tagline">
+            Detect &nbsp; • &nbsp; Identify &nbsp; • &nbsp; Explore
+        </p>
+
+        <div class="project-label">
+            Computer Vision Project
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <p class="eyebrow">
+                AI-POWERED OBJECT DETECTION
+            </p>
+
+            <h1>Detect Objects with Ease</h1>
+
+            <h2>Live. Upload. Explore.</h2>
+
+        </section>
+
+
+        <!-- Main Detection Workspace -->
+        <section class="workspace">
+
+
+            <!-- Left: Detection Area -->
+            <div class="detection-area">
+
+
+                <!-- Detection Mode Navigation -->
+                <div class="mode-tabs">
+
+                    <button class="mode-btn active" data-mode="live">
+                        ◉ &nbsp; Live Camera
+                    </button>
+
+                    <button class="mode-btn" data-mode="image">
+                        ▧ &nbsp; Image Detection
+                    </button>
+
+                    <button class="mode-btn" data-mode="video">
+                        ▶ &nbsp; Video Detection
+                    </button>
+
+                </div>
+
+
+                <!-- Main Preview Panel -->
+                <div class="preview-panel">
+
+                    <div class="preview-status" id="preview-status">
+                        Camera Ready
+                    </div>
+
+
+                    <!-- Default Preview Content -->
+                    <div class="preview-content" id="preview-content">
+
+                        <div class="camera-icon">◎</div>
+
+                        <h3 id="preview-title">
+                            Camera Ready!
+                        </h3>
+
+                        <p id="preview-description">
+                            Start your webcam to begin real-time detection.
+                        </p>
+
+                        <button class="primary-btn" id="start-camera">
+                            ▶ &nbsp; Start Camera
+                        </button>
+
+                    </div>
+
+
+                    <!-- Live Camera Elements -->
+                    <video
+                        id="camera-feed"
+                        autoplay
+                        playsinline
+                        hidden>
+                    </video>
+
+                    <canvas
+                        id="detection-canvas"
+                        hidden>
+                    </canvas>
+
+
+                    <!-- Image Preview -->
+                    <img
+                        id="image-preview"
+                        alt="Uploaded image preview"
+                        hidden>
+
+
+                    <!-- Video Preview -->
+                    <video
+                        id="video-preview"
+                        controls
+                        playsinline
+                        hidden>
+                    </video>
+
+                </div>
+
+
+                <!-- Camera Controls -->
+                <div class="camera-controls" id="camera-controls" hidden>
+
+                    <button class="primary-btn" id="stop-camera">
+                        ■ &nbsp; Stop Camera
+                    </button>
+
+                </div>
+
+
+                <!-- File Upload Section -->
+                <div class="upload-panel">
+
+                    <div class="upload-heading">
+
+                        <h3>Upload Media</h3>
+
+                        <p>
+                            Select an image or video to detect objects.
+                        </p>
+
+                    </div>
+
+
+                    <div class="upload-options">
+
+                        <!-- Image Upload -->
+                        <label class="upload-btn" for="image-input">
+
+                            <span>▧</span>
+
+                            <span>Upload Image</span>
+
+                        </label>
+
+                        <input
+                            type="file"
+                            id="image-input"
+                            accept="image/jpeg,image/png,image/jpg"
+                            hidden>
+
+
+                        <!-- Video Upload -->
+                        <label class="upload-btn" for="video-input">
+
+                            <span>▶</span>
+
+                            <span>Upload Video</span>
+
+                        </label>
+
+                        <input
+                            type="file"
+                            id="video-input"
+                            accept="video/mp4,video/webm,video/ogg"
+                            hidden>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Right: Detection Results Panel -->
+            <aside class="results-area">
+
+
+                <!-- Results Header -->
+                <div class="results-header">
+
+                    <h2>Detection Results</h2>
+
+                    <span class="live-indicator" id="detection-status">
+                        ● Ready
+                    </span>
+
+                </div>
+
+
+                <!-- Empty Results State -->
+                <div class="results-empty" id="results-empty">
+
+                    <div class="empty-icon">
+                        ◇
+                    </div>
+
+                    <h3>No objects detected yet</h3>
+
+                    <p>
+                        Start detection or upload media to view results.
+                    </p>
+
+                </div>
+
+
+                <!-- Dynamic Detection Results -->
+                <div
+                    class="results-list"
+                    id="results-list"
+                    hidden>
+
+                    <!-- Results will be dynamically displayed here -->
+
+                </div>
+
+
+
+                <!-- Detection Information -->
+                <div class="detection-info">
+
+                    <h3>Detection Information</h3>
+
+
+                    <div class="stats">
+
+                        <div class="stat-item">
+
+                            <span>Objects Detected</span>
+
+                            <strong id="object-count">
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="stat-item">
+
+                            <span>Confidence</span>
+
+                            <strong id="confidence-value">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="stat-item">
+
+                            <span>FPS</span>
+
+                            <strong id="fps-value">
+                                -
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </aside>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

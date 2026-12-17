@@ -1,0 +1,12 @@
+
+.venv/
+venv/
+__pycache__/
+*.pyc
+uploads/
+Combined_Dataset/
+Combined_Dataset.zip
+.env
+runs/
+.ipynb_checkpoints/
+src/

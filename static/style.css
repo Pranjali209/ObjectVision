@@ -1,0 +1,640 @@
+/* ==============================
+   OBJECTVISION - GLOBAL STYLING
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:root {
+    --cream: #f7f6ef;
+    --white: #ffffff;
+    --sage: #e5ebdf;
+    --sage-dark: #cbd8c5;
+    --green: #365b46;
+    --forest: #254534;
+    --text: #263b30;
+    --muted: #829087;
+    --border: #e4e9e1;
+    --shadow: 0 8px 30px rgba(43, 72, 54, 0.07);
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+
+/* ==============================
+   NAVIGATION HEADER
+============================== */
+
+.navbar {
+    height: 76px;
+    padding: 0 5%;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-icon {
+    font-size: 32px;
+    color: var(--green);
+}
+
+.brand h2 {
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--forest);
+}
+
+.brand h2 span {
+    font-size: 11px;
+    vertical-align: top;
+}
+
+.tagline {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.project-label {
+    background: var(--sage);
+    color: var(--green);
+    padding: 9px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* ==============================
+   MAIN CONTAINER
+============================== */
+
+.container {
+    width: 92%;
+    max-width: 1500px;
+    margin: 35px auto;
+}
+
+
+/* ==============================
+   HERO SECTION
+============================== */
+
+.hero {
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.hero h1 {
+    font-size: 32px;
+    color: var(--forest);
+    margin-bottom: 7px;
+}
+
+.hero h2 {
+    font-size: 16px;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+
+/* ==============================
+   DETECTION WORKSPACE
+============================== */
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 24px;
+    align-items: start;
+}
+
+.detection-area,
+.results-area {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 22px;
+}
+
+
+/* ==============================
+   MODE TABS
+============================== */
+
+.mode-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.mode-btn {
+    border: 1px solid var(--border);
+    background: #fafbf8;
+    color: var(--muted);
+    padding: 12px 17px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.mode-btn:hover {
+    border-color: var(--sage-dark);
+    color: var(--green);
+}
+
+.mode-btn.active {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+}
+
+
+/* ==============================
+   MAIN PREVIEW PANEL
+============================== */
+
+.preview-panel {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 350px;
+    max-height: 620px;
+
+    background: #f0f3ed;
+    border: 1px dashed #cbd7c8;
+    border-radius: 14px;
+
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-status {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 5;
+
+    background: white;
+    color: var(--green);
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+
+/* ==============================
+   DEFAULT PREVIEW CONTENT
+============================== */
+
+.preview-content {
+    text-align: center;
+    padding: 25px;
+    max-width: 420px;
+}
+
+.camera-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 18px;
+
+    background: var(--sage);
+    color: var(--green);
+    border-radius: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 43px;
+}
+
+.preview-content h3 {
+    font-size: 21px;
+    color: var(--forest);
+    margin-bottom: 9px;
+}
+
+.preview-content p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+
+/* ==============================
+   PREVIEW MEDIA ELEMENTS
+============================== */
+
+/* Image, webcam and video */
+
+#camera-feed,
+#image-preview,
+#video-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #17221b;
+    border: none;
+}
+
+/* Canvas must be transparent */
+
+#detection-canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    background: transparent !important;
+    border: none;
+}
+
+/* Active preview layout */
+
+.preview-panel.active-preview {
+    background: #17221b;
+    border: none;
+    aspect-ratio: 16 / 9;
+}
+
+/* Position image, webcam and video */
+
+.preview-panel.active-preview #camera-feed,
+.preview-panel.active-preview #image-preview,
+.preview-panel.active-preview #video-preview {
+    position: absolute;
+    inset: 0;
+}
+
+/* Image layer */
+
+.preview-panel.active-preview #image-preview {
+    z-index: 1;
+}
+
+/* Bounding box canvas layer */
+
+.preview-panel.active-preview #detection-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Webcam layer */
+
+.preview-panel.active-preview #camera-feed {
+    z-index: 1;
+}
+
+/* Video layer */
+
+.preview-panel.active-preview #video-preview {
+    z-index: 1;
+}
+
+
+/* ==============================
+   BUTTONS
+============================== */
+
+.primary-btn {
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 10px;
+
+    padding: 13px 23px;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.primary-btn:hover {
+    background: var(--forest);
+    transform: translateY(-1px);
+}
+
+.camera-controls {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+}
+
+#stop-camera {
+    background: #a64e4e;
+}
+
+#stop-camera:hover {
+    background: #873b3b;
+}
+
+
+/* ==============================
+   UPLOAD PANEL
+============================== */
+
+.upload-panel {
+    margin-top: 24px;
+    padding: 20px;
+    background: #fafbf8;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.upload-heading h3 {
+    color: var(--forest);
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.upload-heading p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.upload-options {
+    display: flex;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.upload-btn {
+    flex: 1;
+    min-height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background: white;
+    border: 1px solid var(--sage-dark);
+    border-radius: 10px;
+
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.upload-btn:hover {
+    background: var(--sage);
+    border-color: var(--green);
+}
+
+.upload-btn span:first-child {
+    font-size: 19px;
+}
+
+
+/* ==============================
+   RESULTS PANEL
+============================== */
+
+.results-area {
+    min-height: 520px;
+}
+
+.results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.results-header h2 {
+    color: var(--forest);
+    font-size: 17px;
+}
+
+.live-indicator {
+    background: var(--sage);
+    color: var(--green);
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* Empty results */
+
+.results-empty {
+    text-align: center;
+    padding: 45px 15px;
+}
+
+.empty-icon {
+    font-size: 38px;
+    color: var(--sage-dark);
+    margin-bottom: 15px;
+}
+
+.results-empty h3 {
+    color: var(--forest);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.results-empty p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* Dynamic results */
+
+.results-list {
+    padding: 15px 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.detection-item {
+    background: #f5f7f2;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px;
+    margin-bottom: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.detection-item strong {
+    color: var(--forest);
+    font-size: 13px;
+}
+
+.detection-item span {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* ==============================
+   DETECTION INFORMATION
+============================== */
+
+.detection-info {
+    margin-top: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.detection-info h3 {
+    color: var(--forest);
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.stats {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.stat-item {
+    background: #f6f8f4;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    padding: 14px 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stat-item span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stat-item strong {
+    color: var(--green);
+    font-size: 17px;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 1000px) {
+
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .results-area {
+        min-height: auto;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .navbar {
+        height: auto;
+        min-height: 70px;
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .tagline {
+        display: none;
+    }
+
+    .container {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .detection-area,
+    .results-area {
+        padding: 15px;
+    }
+
+    .mode-tabs {
+        gap: 7px;
+    }
+
+    .mode-btn {
+        flex: 1;
+        padding: 11px 8px;
+        font-size: 11px;
+    }
+
+    .preview-panel {
+        min-height: 260px;
+    }
+
+    .upload-options {
+        flex-direction: column;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+}
